@@ -1,6 +1,5 @@
 import Foundation
 
-/// Thin SwiftUI shell around the call site from the location post.
 @MainActor
 final class WeatherModel: ObservableObject {
   enum Phase {

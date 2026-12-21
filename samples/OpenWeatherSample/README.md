@@ -5,11 +5,10 @@ A small SwiftUI app that asks for When In Use location access and shows OpenWeat
 ## Setup
 
 1. Open `OpenWeatherSample.xcodeproj` in Xcode.
-2. Copy `OpenWeatherSample/Secrets.example.xcconfig` to `OpenWeatherSample/Secrets.xcconfig` if you do not already have one.
-3. Paste your OpenWeather API key as `WEATHER_API_KEY` in `Secrets.xcconfig`.
-4. Run on a simulator or device. In the Simulator, set **Features → Location** to a preset or custom coordinate.
+2. Paste your OpenWeather API key into `OpenWeatherSample/Secrets.xcconfig` (`WEATHER_API_KEY = …`). `Secrets.example.xcconfig` is the same placeholder if you want a clean copy.
+3. Run on a simulator or device. In the Simulator, set **Features → Location** to a preset or custom coordinate.
 
-`Secrets.xcconfig` is gitignored. The target already bases its configurations on that file and exposes the key through Info.plist as `WeatherAPIKey`, matching [How to Keep API Keys Out of Source Control](https://iliaskarim.dev/how-to-keep-api-keys-out-of-source-control).
+The target bases its configurations on `Secrets.xcconfig` and exposes the key through Info.plist as `WeatherAPIKey`, matching [How to Keep API Keys Out of Source Control](https://iliaskarim.dev/how-to-keep-api-keys-out-of-source-control). Do not commit a real key.
 
 ## What’s in the app
 
