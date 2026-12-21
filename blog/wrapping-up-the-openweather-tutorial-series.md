@@ -25,7 +25,7 @@ Inside the app target you will find:
 - `LocationProvider` — the Core Location wrapper from the location post
 - A thin SwiftUI shell that runs the same call site the location post ends on: coordinate → query → `response`
 
-Nothing here invents a new networking API. It is the series call site behind a screen.
+That screen is the finish line for the tutorials above: the same types and `response` call, now loading a forecast for wherever the device is.
 
 ## Conclusion
 
