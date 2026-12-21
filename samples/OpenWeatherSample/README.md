@@ -14,7 +14,7 @@ The target bases its configurations on `Secrets.xcconfig` and exposes the key th
 
 | File | From |
 | --- | --- |
-| `Vendor/APIClient.swift` | The `APIClient` sources from this repo |
+| `Vendor/APIClient.swift` | Vendored sources from [APIClient](https://github.com/iliaskarim/APIClient) |
 | `CurrentWeather.swift` | Bare-bones async JSON client post |
 | `CurrentWeatherQuery.swift` | Typed query items post |
 | `WeatherConfig.swift` | API keys / `.xcconfig` post |

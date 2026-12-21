@@ -15,11 +15,11 @@ Alongside those posts, keep the key out of git with [How to Keep API Keys Out of
 
 ## The Sample
 
-Download [OpenWeatherSample.zip](/openweather-sample.zip). Open `OpenWeatherSample.xcodeproj`, paste your OpenWeather API key into `Secrets.xcconfig`, and run. On the Simulator, set **Features → Location** before the first refresh.
+Clone [OpenWeatherSample](https://github.com/iliaskarim/OpenWeatherSample), open `OpenWeatherSample.xcodeproj`, paste your OpenWeather API key into `Secrets.xcconfig`, and run. On the Simulator, set **Features → Location** before the first refresh.
 
 Most of the target is code you already wrote in the series:
 
-- `Vendor/APIClient.swift` — the client sources from the repo, compiled into the app
+- `Vendor/APIClient.swift` — [APIClient](https://github.com/iliaskarim/APIClient) sources, compiled into the app
 - `CurrentWeather` and `CurrentWeatherQuery` — the models from the client and typed-query posts
 - `WeatherConfig` — the `.xcconfig` loader from the keys post
 - `LocationProvider` — the Core Location wrapper from the location post
@@ -107,4 +107,4 @@ That screen is the finish line for the tutorials above: the same types and `resp
 
 We’ve walked from OpenWeather’s Current Weather response through a bare-bones async JSON client, typed query items, When In Use location access, and a keyed build setting—and this post closes that loop with a runnable sample. This ends the OpenWeather tutorial series. Rest assured further series will follow.
 
-[Download OpenWeatherSample.zip](/openweather-sample.zip)
+[OpenWeatherSample on GitHub](https://github.com/iliaskarim/OpenWeatherSample)
