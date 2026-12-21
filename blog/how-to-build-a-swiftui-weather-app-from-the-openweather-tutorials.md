@@ -1,6 +1,6 @@
 # How to Build a SwiftUI Weather App from the OpenWeather Tutorials
 
-In this tutorial we will learn how to assemble the OpenWeather series into a small SwiftUI app that asks for location and shows the current forecast. The sample vendors `APIClient` as ordinary source files—no package manager step—so you can open the project, paste a key, and run. This also wraps up the OpenWeather tutorial series.
+This post closes the OpenWeather tutorial series with a small SwiftUI sample that asks for location and shows the current forecast. The app vendors `APIClient` as ordinary source files—no package manager step—so you can open the project, paste a key, and run.
 
 ## The Series
 
