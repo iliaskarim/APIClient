@@ -24,7 +24,7 @@ Most of the target is code you already wrote in the series:
 - `WeatherConfig` — the `.xcconfig` loader from the keys post
 - `LocationProvider` — the Core Location wrapper from the location post
 
-What the zip adds is a SwiftUI shell around that call site: an `@main` app entry, a small model object that publishes loading state, and a view that renders the forecast.
+What the sample adds is a SwiftUI shell around that call site: an `@main` app entry, a small model object that publishes loading state, and a view that renders the forecast.
 
 ## Wiring for SwiftUI
 
@@ -99,7 +99,7 @@ AsyncImage(
 .frame(width: 100, height: 100)
 ```
 
-`OpenWeatherSampleApp` is the usual `@main` `App` that hosts `ContentView` in a `WindowGroup`. Info.plist still carries `NSLocationWhenInUseUsageDescription` from the location post and `WeatherAPIKey = $(WEATHER_API_KEY)` from the keys post.
+`OpenWeatherSampleApp` is the usual `@main` `App` that hosts `ContentView` in a `WindowGroup`. The target still sets `NSLocationWhenInUseUsageDescription` from the location post, and Info.plist still exposes `WeatherAPIKey = $(WEATHER_API_KEY)` from the keys post.
 
 That screen is the finish line for the tutorials above: the same types and `response` call, now loading a forecast for wherever the device is.
 
