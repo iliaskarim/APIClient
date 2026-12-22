@@ -1,6 +1,6 @@
-# How to Build a SwiftUI Weather App from the OpenWeather Tutorials
+# How to Build a SwiftUI Weather App from Our OpenWeather Series
 
-This post closes the OpenWeather tutorial series with a small SwiftUI sample that asks for location and shows the current forecast. The app vendors `APIClient` as ordinary source files—no package manager step—so you can open the project, paste a key, and run.
+This post closes our OpenWeather series with a small SwiftUI sample that asks for location and shows the current forecast. The app vendors `APIClient` as ordinary source files—no package manager step—so you can open the project, paste a key, and run.
 
 ## The Series
 
@@ -105,6 +105,6 @@ That screen is the finish line for the tutorials above: the same types and `resp
 
 ## Conclusion
 
-We’ve walked from OpenWeather’s Current Weather response through a bare-bones async JSON client, typed query items, When In Use location access, and a keyed build setting—and this post closes that loop with a runnable sample. This ends the OpenWeather tutorial series. Rest assured further series will follow.
+We’ve walked from OpenWeather’s Current Weather response through a bare-bones async JSON client, typed query items, When In Use location access, and a keyed build setting—and this post closes that loop with a runnable sample. This ends our OpenWeather series. Rest assured further series will follow.
 
 [OpenWeatherSample on GitHub](https://github.com/iliaskarim/OpenWeatherSample)
