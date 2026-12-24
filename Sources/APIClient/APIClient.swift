@@ -60,7 +60,8 @@ public typealias VoidResponseBodyEndpoint<QueryItems, RequestBody> =
 ///
 /// Every request sets `Accept` to `application/json`. A request with a body also sets
 /// `Content-Type` to `application/json`. When `bearerToken` is set, the request sets
-/// `Authorization` to `Bearer <token>`. A status code outside 200..<300 throws
+/// `Authorization` to `Bearer <token>`. Query items that cannot be applied to the
+/// request URL throw `URLError.badURL`. A status code outside 200..<300 throws
 /// `URLError.badServerResponse`.
 public actor APIClient {
   /// Token sent as `Authorization: Bearer <token>` when non-nil.
@@ -78,13 +79,14 @@ public actor APIClient {
   /// - Parameters:
   ///   - endpoint: Path and HTTP method for a call with no request or response body.
   ///   - queryItems: Query string appended to the URL. An empty collection adds no query.
-  /// - Throws: `URLError.badServerResponse` when the status code is outside
+  /// - Throws: `URLError.badURL` when query items cannot be applied to the
+  ///   request URL, `URLError.badServerResponse` when the status code is outside
   ///   200..<300, or an error raised by `URLSession`.
   public func response<QueryItems: QueryItemsConvertible>(
     endpoint: VoidBodyEndpoint<QueryItems>,
     queryItems: QueryItems
   ) async throws {
-    let url = url(for: endpoint.path, queryItems: queryItems)
+    let url = try url(for: endpoint.path, queryItems: queryItems)
     let request = request(url: url, method: endpoint.method)
     try await performRequest(request)
   }
@@ -95,15 +97,16 @@ public actor APIClient {
   ///   - endpoint: Path and HTTP method for a call with no response body.
   ///   - requestBody: Value encoded as the JSON request body.
   ///   - queryItems: Query string appended to the URL. An empty collection adds no query.
-  /// - Throws: `URLError.badServerResponse` when the status code is outside
-  ///   200..<300, an encoding error when `requestBody` cannot be encoded, or an error
-  ///   raised by `URLSession`.
+  /// - Throws: `URLError.badURL` when query items cannot be applied to the
+  ///   request URL, `URLError.badServerResponse` when the status code is outside
+  ///   200..<300, an encoding error when `requestBody` cannot be encoded, or an
+  ///   error raised by `URLSession`.
   public func response<QueryItems: QueryItemsConvertible, RequestBody: Encodable>(
     endpoint: VoidResponseBodyEndpoint<QueryItems, RequestBody>,
     requestBody: RequestBody,
     queryItems: QueryItems
   ) async throws {
-    let url = url(for: endpoint.path, queryItems: queryItems)
+    let url = try url(for: endpoint.path, queryItems: queryItems)
     let request = try request(url: url, method: endpoint.method, body: requestBody)
     try await performRequest(request)
   }
@@ -114,14 +117,15 @@ public actor APIClient {
   ///   - endpoint: Path and HTTP method for a call with no request body.
   ///   - queryItems: Query string appended to the URL. An empty collection adds no query.
   /// - Returns: The response body decoded as `ResponseBody`.
-  /// - Throws: `URLError.badServerResponse` when the status code is outside
-  ///   200..<300, a decoding error when the body does not match `ResponseBody`, or an
-  ///   error raised by `URLSession`.
+  /// - Throws: `URLError.badURL` when query items cannot be applied to the
+  ///   request URL, `URLError.badServerResponse` when the status code is outside
+  ///   200..<300, a decoding error when the body does not match `ResponseBody`, or
+  ///   an error raised by `URLSession`.
   public func response<QueryItems: QueryItemsConvertible, ResponseBody: Decodable>(
     endpoint: VoidRequestBodyEndpoint<QueryItems, ResponseBody>,
     queryItems: QueryItems
   ) async throws -> ResponseBody {
-    let url = url(for: endpoint.path, queryItems: queryItems)
+    let url = try url(for: endpoint.path, queryItems: queryItems)
     let request = request(url: url, method: endpoint.method)
     let data = try await performRequest(request)
     return try decoder.decode(ResponseBody.self, from: data)
@@ -134,7 +138,8 @@ public actor APIClient {
   ///   - requestBody: Value encoded as the JSON request body.
   ///   - queryItems: Query string appended to the URL. An empty collection adds no query.
   /// - Returns: The response body decoded as `ResponseBody`.
-  /// - Throws: `URLError.badServerResponse` when the status code is outside
+  /// - Throws: `URLError.badURL` when query items cannot be applied to the
+  ///   request URL, `URLError.badServerResponse` when the status code is outside
   ///   200..<300, an encoding error when `requestBody` cannot be encoded, a decoding
   ///   error when the body does not match `ResponseBody`, or an error raised by
   ///   `URLSession`.
@@ -147,7 +152,7 @@ public actor APIClient {
     requestBody: RequestBody,
     queryItems: QueryItems
   ) async throws -> ResponseBody {
-    let url = url(for: endpoint.path, queryItems: queryItems)
+    let url = try url(for: endpoint.path, queryItems: queryItems)
     let request = try request(url: url, method: endpoint.method, body: requestBody)
     let data = try await performRequest(request)
     return try decoder.decode(ResponseBody.self, from: data)
@@ -158,7 +163,8 @@ public actor APIClient {
   /// - Parameters:
   ///   - path: Path appended to the base URL.
   ///   - queryItems: Query string appended to the URL. An empty collection adds no query.
-  /// - Throws: `URLError.badServerResponse` when the status code is outside
+  /// - Throws: `URLError.badURL` when query items cannot be applied to the
+  ///   request URL, `URLError.badServerResponse` when the status code is outside
   ///   200..<300, or an error raised by `URLSession`.
   public func response<QueryItems: QueryItemsConvertible>(
     _ path: String,
@@ -177,9 +183,10 @@ public actor APIClient {
   ///   - path: Path appended to the base URL.
   ///   - requestBody: Value encoded as the JSON request body.
   ///   - queryItems: Query string appended to the URL. An empty collection adds no query.
-  /// - Throws: `URLError.badServerResponse` when the status code is outside
-  ///   200..<300, an encoding error when `requestBody` cannot be encoded, or an error
-  ///   raised by `URLSession`.
+  /// - Throws: `URLError.badURL` when query items cannot be applied to the
+  ///   request URL, `URLError.badServerResponse` when the status code is outside
+  ///   200..<300, an encoding error when `requestBody` cannot be encoded, or an
+  ///   error raised by `URLSession`.
   public func response<QueryItems: QueryItemsConvertible, RequestBody: Encodable>(
     _ path: String,
     requestBody: RequestBody,
@@ -201,9 +208,10 @@ public actor APIClient {
   ///   - path: Path appended to the base URL.
   ///   - queryItems: Query string appended to the URL. An empty collection adds no query.
   /// - Returns: The response body decoded as `ResponseBody`.
-  /// - Throws: `URLError.badServerResponse` when the status code is outside
-  ///   200..<300, a decoding error when the body does not match `ResponseBody`, or an
-  ///   error raised by `URLSession`.
+  /// - Throws: `URLError.badURL` when query items cannot be applied to the
+  ///   request URL, `URLError.badServerResponse` when the status code is outside
+  ///   200..<300, a decoding error when the body does not match `ResponseBody`, or
+  ///   an error raised by `URLSession`.
   public func response<QueryItems: QueryItemsConvertible, ResponseBody: Decodable>(
     _ path: String,
     queryItems: QueryItems
@@ -222,7 +230,8 @@ public actor APIClient {
   ///   - requestBody: Value encoded as the JSON request body.
   ///   - queryItems: Query string appended to the URL. An empty collection adds no query.
   /// - Returns: The response body decoded as `ResponseBody`.
-  /// - Throws: `URLError.badServerResponse` when the status code is outside
+  /// - Throws: `URLError.badURL` when query items cannot be applied to the
+  ///   request URL, `URLError.badServerResponse` when the status code is outside
   ///   200..<300, an encoding error when `requestBody` cannot be encoded, a decoding
   ///   error when the body does not match `ResponseBody`, or an error raised by
   ///   `URLSession`.
@@ -295,15 +304,22 @@ public actor APIClient {
     return request
   }
 
-  private func url(for path: String, queryItems: some QueryItemsConvertible) -> URL {
+  private func url(for path: String, queryItems: some QueryItemsConvertible) throws -> URL {
     let items = queryItems.queryItems
     let url = baseURL.appending(path: path)
-    guard !items.isEmpty,
-          var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
+    guard !items.isEmpty else {
       return url
     }
 
+    guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
+      throw URLError(.badURL)
+    }
+
     components.queryItems = items
-    return components.url ?? url
+    guard let result = components.url else {
+      throw URLError(.badURL)
+    }
+
+    return result
   }
 }
