@@ -4,9 +4,26 @@ Bare-bones async JSON client. A path string passed to `response` is a GET, or a 
 
 ## Installation
 
+To use the `APIClient` library in a SwiftPM project, add the following line to the
+dependencies in your `Package.swift` file:
+
 ```swift
-.package(url: "https://github.com/iliaskarim/APIClient.git", branch: "main")
+.package(url: "https://github.com/iliaskarim/APIClient.git", branch: "main"),
 ```
+
+Include `"APIClient"` as a dependency for your target:
+
+```swift
+.target(name: "<target>", dependencies: [
+  .product(name: "APIClient", package: "APIClient"),
+]),
+```
+
+Finally, add `import APIClient` to your source code.
+
+To add the package in Xcode, choose File > Add Package Dependencies and enter
+`https://github.com/iliaskarim/APIClient.git`. Set the dependency rule to the
+`main` branch, then add the `APIClient` product to your target.
 
 ## Usage
 
